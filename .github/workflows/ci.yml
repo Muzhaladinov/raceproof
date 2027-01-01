@@ -15,3 +15,28 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
       - run: bash scripts/test.sh
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: raceproof_test
+          POSTGRES_USER: raceproof_test
+          POSTGRES_PASSWORD: raceproof-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U raceproof_test -d raceproof_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      RACEPROOF_PG_PASSWORD: raceproof-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: bash scripts/postgres-test.sh

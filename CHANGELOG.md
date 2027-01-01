@@ -6,3 +6,4 @@
 - Completion, response-count, and durable-state assertions.
 - Diagnostic outcome and scheduling-skew metadata.
 - Synthetic HTTP retry and identity fixtures.
+- PostgreSQL fixture with actual SQL-side invariants and a CI service.

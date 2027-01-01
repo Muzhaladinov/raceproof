@@ -73,6 +73,20 @@ The bad fixture deliberately coordinates stale reads with a server-side
 barrier, making the failure reproducible. This is **not** a production
 benchmark, a claim about another application, or evidence of external adoption.
 
+## PostgreSQL integration example
+
+`examples/postgres/PostgresExample.java` demonstrates the same checks against
+PostgreSQL, including a reproducible stale-read race, database-enforced
+idempotency, unique booking slots and exact tenant-query results. All tables are
+created in a random, disposable schema in a dedicated local database named
+`raceproof_test`. The GitHub Actions workflow runs it against PostgreSQL 16.
+
+For a local run, start PostgreSQL 16 with a dedicated database and test user
+both named `raceproof_test` on `127.0.0.1:5432`. Set the password using
+`RACEPROOF_PG_PASSWORD` and run `bash scripts/postgres-test.sh` (JDK 17+, Maven).
+This script uses a sample-only JDBC dependency; the core library remains
+dependency-free. It does not connect to production.
+
 ## Patterns
 
 - **Double-booking:** race calls for a fresh slot, expect one accepted request
@@ -110,8 +124,7 @@ controlled reproduction fixtures.
 
 ## Roadmap
 
-- Testcontainers/PostgreSQL sample with actual persisted payment and booking
-  invariants.
+- Spring Boot/Testcontainers adapter with application-facing fixture lifecycle.
 - JUnit 5 extension for fixture lifecycle and repeat diagnostics.
 - Machine-readable reporting for CI.
 - Feedback from other Java projects before making a stable release.
