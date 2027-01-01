@@ -87,6 +87,18 @@ both named `raceproof_test` on `127.0.0.1:5432`. Set the password using
 This script uses a sample-only JDBC dependency; the core library remains
 dependency-free. It does not connect to production.
 
+## JUnit 5 integration
+
+The optional [JUnit 5 adapter](integrations/junit5/README.md) reports assertion
+failures by worker index and checks completion before inspecting results.
+It works alongside JUnit Jupiter's repeated tests, while the core library
+remains dependency-free. Build the adapter locally with Maven:
+
+```sh
+mvn clean install
+mvn -f integrations/junit5/pom.xml clean install
+```
+
 ## Patterns
 
 - **Double-booking:** race calls for a fresh slot, expect one accepted request
@@ -125,7 +137,7 @@ controlled reproduction fixtures.
 ## Roadmap
 
 - Spring Boot/Testcontainers adapter with application-facing fixture lifecycle.
-- JUnit 5 extension for fixture lifecycle and repeat diagnostics.
+- Expand JUnit 5 fixture lifecycle support beyond the current assertion adapter.
 - Machine-readable reporting for CI.
 - Feedback from other Java projects before making a stable release.
 
