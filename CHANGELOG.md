@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Optional JUnit 5 adapter with completion, count and per-worker assertions.
+- Aggregated assertion reporting and isolated repeated booking tests.
+
 ## 0.1.0 (initial development release)
 
 - Bounded start-gated operations with one observation per worker and a shared deadline.
